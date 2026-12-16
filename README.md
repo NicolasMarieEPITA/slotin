@@ -12,6 +12,26 @@ Designed for teams that coordinate on **Discord** or **GitHub** and need **diffe
 
 ---
 
+## Preview
+
+<!-- Optional: drag-and-drop slotin-v1-directors-cut.mp4 into GitHub's web editor and paste the generated https://github.com/user-attachments/assets/... URL on its own line below to embed an inline video player. -->
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/04-team-heatmap-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/03-team-heatmap-light.png" />
+  <img alt="Slotin team availability heatmap and top 3 meeting times" src="docs/screenshots/03-team-heatmap-light.png" />
+</picture>
+
+| Custom Per-Day Windows & Roster | Blind-by-Default Voting |
+| :---: | :---: |
+| ![Create poll with custom per-day windows and preselected roster](docs/screenshots/01-create-poll-light.png) | ![Blind-by-default voting before revealing team availability](docs/screenshots/02-blind-voting-light.png) |
+
+| Team Overlap Heatmap (Dark Mode) | Owner Dashboard |
+| :---: | :---: |
+| ![Team availability heatmap in Obsidian dark mode](docs/screenshots/04-team-heatmap-dark.png) | ![Owner dashboard with KPIs, multi-meeting confirmation, and live overview](docs/screenshots/05-owner-dashboard-dark.png) |
+
+---
+
 ## Key Features
 
 - **Custom per-day allowed windows:** Pick arbitrary dates and define different possible time frames per day (including multiple disjoint windows on the same day) in `15m`, `30m`, or `60m` steps.
