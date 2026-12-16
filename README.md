@@ -4,7 +4,9 @@
 
 # Slotin
 
-A fast, **zero-login**, privacy-first team meeting scheduler built on **React + Vite + Tailwind CSS + Hono + Cloudflare Workers & D1**.
+A fast, zero-login team meeting scheduler with custom per-day time windows, blind-by-default voting, Discord timestamps, and `.ics` export — powered by **Cloudflare Workers & D1**.
+
+**Live app:** [app.slotin.workers.dev](https://app.slotin.workers.dev)
 
 Designed for teams that coordinate on **Discord** or **GitHub** and need **different allowed time windows per day** without forcing accounts, ads, or open ports on a home server.
 
