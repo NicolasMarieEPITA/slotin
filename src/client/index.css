@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #fafafa;
+    color: #09090b;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ============================================================================
+   LIGHT MODE — Minimalist Cobalt-Navy Heatmap Ramp (zero green)
+   ============================================================================ */
+.heat-0 {
+  background-color: #ffffff;
+  border-color: #e4e4e7;
+  color: #52525b;
+}
+.heat-0:hover {
+  border-color: #a1a1aa;
+}
+.heat-1 {
+  background-color: #eff6ff;
+  border-color: #dbeafe;
+  color: #1e40af;
+}
+.heat-2 {
+  background-color: #bfdbfe;
+  border-color: #93c5fd;
+  color: #1e3a8a;
+}
+.heat-3 {
+  background-color: #3b82f6;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+.heat-4 {
+  background-color: #1e3a8a;
+  border-color: #172554;
+  color: #ffffff;
+}
+
+/* Blind mode: clean obsidian selection */
+.slot-own-blind {
+  background-color: #f4f4f5;
+  border-color: #18181b;
+  color: #09090b;
+}
+
+/* Focused participant highlight */
+.slot-focused {
+  background-color: #dbeafe;
+  border-color: #1d4ed8;
+  color: #172554;
+}
+
+/* ============================================================================
+   DARK MODE — Swiss Obsidian + Deep Cobalt-Navy
+   ============================================================================ */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body,
+html.dark .bg-\[\#FAFAFA\] {
+  background-color: #09090b;
+  color: #fafafa;
+}
+
+/* Surfaces */
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90 {
+  background-color: #111114;
+}
+html.dark .bg-white\/70 {
+  background-color: rgba(17, 17, 20, 0.8);
+}
+html.dark .bg-zinc-50,
+html.dark .bg-zinc-50\/40,
+html.dark .bg-zinc-50\/50,
+html.dark .bg-zinc-50\/60,
+html.dark .bg-zinc-50\/70 {
+  background-color: #18181b;
+}
+html.dark .bg-zinc-100 {
+  background-color: #222228;
+}
+html.dark .bg-zinc-300 {
+  background-color: #3f3f46;
+}
+html.dark .hover\:bg-zinc-50:hover,
+html.dark .hover\:bg-zinc-100:hover,
+html.dark .hover\:bg-zinc-200\/60:hover,
+html.dark .hover\:bg-zinc-200\/70:hover,
+html.dark .hover\:bg-zinc-200\/80:hover {
+  background-color: #27272f;
+}
+
+/* Borders & Dividers */
+html.dark .border-zinc-100,
+html.dark .border-zinc-200,
+html.dark .border-zinc-300,
+html.dark .divide-zinc-100 > :not(:last-child) {
+  border-color: #27272a;
+}
+html.dark .ring-zinc-200 {
+  --tw-ring-color: #27272a;
+}
+html.dark .ring-zinc-900 {
+  --tw-ring-color: #fafafa;
+}
+html.dark .ring-zinc-900\/70 {
+  --tw-ring-color: rgba(250, 250, 250, 0.75);
+}
+html.dark .ring-offset-1 {
+  --tw-ring-offset-color: #111114;
+}
+
+/* Ink */
+html.dark .text-zinc-950,
+html.dark .text-zinc-900,
+html.dark .text-zinc-800 {
+  color: #fafafa;
+}
+html.dark .text-zinc-700,
+html.dark .text-zinc-600 {
+  color: #a1a1aa;
+}
+html.dark .text-zinc-500,
+html.dark .text-zinc-400 {
+  color: #71717a;
+}
+html.dark .text-zinc-300 {
+  color: #3f3f46;
+}
+html.dark .hover\:text-zinc-950:hover,
+html.dark .hover\:text-zinc-900:hover,
+html.dark .hover\:text-zinc-800:hover {
+  color: #ffffff;
+}
+
+/* Form controls */
+html.dark input,
+html.dark select {
+  color: #fafafa;
+}
+html.dark input::placeholder {
+  color: #71717a;
+}
+html.dark select option {
+  background-color: #18181b;
+  color: #fafafa;
+}
+html.dark .focus\:bg-white:focus {
+  background-color: #111114;
+}
+
+/* Primary Obsidian Controls -> Crisp Light-on-Dark Inversion */
+html.dark .bg-zinc-900 {
+  background-color: #fafafa;
+  color: #09090b;
+}
+html.dark .bg-zinc-900 .text-white {
+  color: #09090b;
+}
+html.dark .bg-zinc-900 .text-blue-300 {
+  color: #1d4ed8;
+}
+html.dark .hover\:bg-zinc-800:hover {
+  background-color: #e4e4e7;
+  color: #09090b;
+}
+
+/* Cobalt / Confirmed Accents */
+html.dark .bg-blue-50,
+html.dark .bg-blue-50\/20,
+html.dark .bg-blue-50\/50,
+html.dark .bg-blue-50\/60,
+html.dark .bg-blue-50\/70 {
+  background-color: rgba(37, 99, 235, 0.14);
+}
+html.dark .bg-blue-100,
+html.dark .bg-blue-200\/65 {
+  background-color: rgba(59, 130, 246, 0.24);
+}
+html.dark .hover\:bg-blue-50:hover,
+html.dark .hover\:bg-blue-100:hover,
+html.dark .hover\:bg-blue-100\/70:hover {
+  background-color: rgba(59, 130, 246, 0.22);
+}
+html.dark .border-blue-200,
+html.dark .border-blue-200\/80,
+html.dark .border-blue-300 {
+  border-color: rgba(96, 165, 250, 0.35);
+}
+html.dark .ring-blue-200 {
+  --tw-ring-color: rgba(96, 165, 250, 0.35);
+}
+html.dark .text-blue-600,
+html.dark .text-blue-700,
+html.dark .text-blue-800,
+html.dark .text-blue-900,
+html.dark .text-blue-950 {
+  color: #93c5fd;
+}
+
+/* Amber / Picked / If-needed Accents */
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/60,
+html.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+html.dark .hover\:bg-amber-50:hover {
+  background-color: rgba(245, 158, 11, 0.22);
+}
+html.dark .border-amber-200,
+html.dark .border-amber-300 {
+  border-color: rgba(245, 158, 11, 0.4);
+}
+html.dark .text-amber-600,
+html.dark .text-amber-700,
+html.dark .text-amber-800 {
+  color: #fcd34d;
+}
+
+/* Red / Not available / Danger Accents */
+html.dark .bg-red-50,
+html.dark .bg-red-50\/60 {
+  background-color: rgba(239, 68, 68, 0.14);
+}
+html.dark .hover\:bg-red-50:hover,
+html.dark .hover\:bg-red-100\/80:hover {
+  background-color: rgba(239, 68, 68, 0.24);
+}
+html.dark .border-red-200,
+html.dark .hover\:border-red-300:hover {
+  border-color: rgba(248, 113, 113, 0.4);
+}
+html.dark .text-red-600,
+html.dark .text-red-700 {
+  color: #fca5a5;
+}
+
+/* Dark Mode Cobalt-Navy Heatmap Ramp */
+html.dark .heat-0 {
+  background-color: #111114;
+  border-color: #27272a;
+  color: #a1a1aa;
+}
+html.dark .heat-0:hover {
+  border-color: #52525b;
+  color: #fafafa;
+}
+html.dark .heat-1 {
+  background-color: #172554;
+  border-color: #1e3a8a;
+  color: #bfdbfe;
+}
+html.dark .heat-2 {
+  background-color: #1d4ed8;
+  border-color: #2563eb;
+  color: #eff6ff;
+}
+html.dark .heat-3 {
+  background-color: #3b82f6;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+html.dark .heat-4 {
+  background-color: #60a5fa;
+  border-color: #93c5fd;
+  color: #09090b;
+}
+
+/* Dark blind mode: crisp elevated slate with white outline */
+html.dark .slot-own-blind {
+  background-color: #27272a;
+  border-color: #fafafa;
+  color: #fafafa;
+}
+
+html.dark .slot-focused {
+  background-color: rgba(59, 130, 246, 0.35);
+  border-color: #93c5fd;
+  color: #ffffff;
+}
