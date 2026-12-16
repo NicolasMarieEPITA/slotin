@@ -16,18 +16,20 @@ Designed for teams that coordinate on **Discord** or **GitHub** and need **diffe
 
 <!-- Optional: drag-and-drop slotin-v1-directors-cut.mp4 into GitHub's web editor and paste the generated https://github.com/user-attachments/assets/... URL on its own line below to embed an inline video player. -->
 
+<https://github.com/user-attachments/assets/8d181738-ea9d-43b1-b8a7-79a8942961ff>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/04-team-heatmap-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/03-team-heatmap-light.png" />
   <img alt="Slotin team availability heatmap and top 3 meeting times" src="docs/screenshots/03-team-heatmap-light.png" />
 </picture>
 
-| Custom Per-Day Windows & Roster | Blind-by-Default Voting |
-| :---: | :---: |
+|                                       Custom Per-Day Windows & Roster                                        |                                          Blind-by-Default Voting                                          |
+| :----------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------: |
 | ![Create poll with custom per-day windows and preselected roster](docs/screenshots/01-create-poll-light.png) | ![Blind-by-default voting before revealing team availability](docs/screenshots/02-blind-voting-light.png) |
 
-| Team Overlap Heatmap (Dark Mode) | Owner Dashboard |
-| :---: | :---: |
+|                               Team Overlap Heatmap (Dark Mode)                                |                                                      Owner Dashboard                                                      |
+| :-------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------: |
 | ![Team availability heatmap in Obsidian dark mode](docs/screenshots/04-team-heatmap-dark.png) | ![Owner dashboard with KPIs, multi-meeting confirmation, and live overview](docs/screenshots/05-owner-dashboard-dark.png) |
 
 ---
@@ -78,12 +80,15 @@ Open `http://127.0.0.1:5173` in your browser.
 ### Option 1 — Deploy from Your Terminal (Fastest)
 
 1. Log in and create your D1 database:
+
    ```bash
    npx wrangler login
    npx wrangler d1 create slotin-db
    ```
+
 2. Copy `wrangler.example.jsonc` to `wrangler.jsonc` and replace `REPLACE_WITH_YOUR_D1_DATABASE_ID` with your `database_id`.
 3. Apply the SQL migrations and deploy:
+
    ```bash
    pnpm run db:migrate:remote
    pnpm run deploy
