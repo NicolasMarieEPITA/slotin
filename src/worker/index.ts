@@ -84,6 +84,54 @@ const MAX_API_BODY_BYTES = 64 * 1024; // 64 KB
 const ID_ALPHABET = 'abcdefghijkmnpqrstuvwxyz23456789'; // 32 chars (exact divisor of 256 -> zero modulo bias)
 const HASH_PREFIX = 'sha256:';
 
+/* Lightweight built-in per-IP rate limiter (works out of the box on *.workers.dev with zero config) */
+interface RateBucket {
+  count: number;
+  resetAt: number;
+}
+const rateBuckets = new Map<string, RateBucket>();
+const MAX_RATE_BUCKETS = 2000;
+
+function checkRateLimit(
+  key: string,
+  maxRequests: number,
+  windowMs: number,
+): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  if (rateBuckets.size > MAX_RATE_BUCKETS) {
+    for (const [k, v] of rateBuckets) {
+      if (v.resetAt <= now) rateBuckets.delete(k);
+    }
+    if (rateBuckets.size > MAX_RATE_BUCKETS) {
+      rateBuckets.clear();
+    }
+  }
+
+  const existing = rateBuckets.get(key);
+  if (!existing || existing.resetAt <= now) {
+    rateBuckets.set(key, { count: 1, resetAt: now + windowMs });
+    return { allowed: true, retryAfterSec: 0 };
+  }
+
+  if (existing.count >= maxRequests) {
+    return {
+      allowed: false,
+      retryAfterSec: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
+    };
+  }
+
+  existing.count += 1;
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+function getClientIp(req: Request): string {
+  const cfIp = req.headers.get('CF-Connecting-IP');
+  if (cfIp) return cfIp.trim();
+  const xff = req.headers.get('X-Forwarded-For');
+  if (xff) return xff.split(',')[0].trim();
+  return 'local';
+}
+
 function generateId(length = 10): string {
   const bytes = new Uint8Array(length);
   crypto.getRandomValues(bytes);
@@ -308,6 +356,24 @@ app.use('*', async (c, next) => {
     const contentLength = Number(c.req.header('Content-Length') ?? '0');
     if (Number.isFinite(contentLength) && contentLength > MAX_API_BODY_BYTES) {
       return c.json({ error: 'Request payload too large (max 64 KB).' }, 413);
+    }
+
+    const ip = getClientIp(c.req.raw);
+    let limit = { allowed: true, retryAfterSec: 0 };
+    if (path === '/api/polls' && c.req.method === 'POST') {
+      limit = checkRateLimit(`create:${ip}`, 10, 10 * 60 * 1000);
+    } else if (path === '/api/polls/summary' && c.req.method === 'POST') {
+      limit = checkRateLimit(`summary:${ip}`, 30, 60 * 1000);
+    } else {
+      limit = checkRateLimit(`write:${ip}`, 40, 60 * 1000);
+    }
+
+    if (!limit.allowed) {
+      c.header('Retry-After', String(limit.retryAfterSec));
+      return c.json(
+        { error: 'Too many requests. Please wait a moment and try again.' },
+        429,
+      );
     }
   }
 
