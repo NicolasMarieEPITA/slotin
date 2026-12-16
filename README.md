@@ -53,28 +53,48 @@ Open `http://127.0.0.1:5173` in your browser.
 
 ## Self-Host on Cloudflare Workers (Free Tier)
 
+### Option 1 — Deploy from Your Terminal (Fastest)
+
 1. Log in and create your D1 database:
    ```bash
    npx wrangler login
    npx wrangler d1 create slotin-db
    ```
-2. Copy `wrangler.example.jsonc` to `wrangler.jsonc` and paste your `database_id`.
+2. Copy `wrangler.example.jsonc` to `wrangler.jsonc` and replace `REPLACE_WITH_YOUR_D1_DATABASE_ID` with your `database_id`.
 3. Apply the SQL migrations and deploy:
    ```bash
    pnpm run db:migrate:remote
    pnpm run deploy
    ```
 
-### Optional Production Hardening
+### Option 2 — Auto-Deploy via GitHub Actions (Recommended for Forks)
 
-- **Require a passcode to create new polls** (voting remains login-free):
-  ```bash
-  npx wrangler secret put CREATE_POLL_SECRET
-  ```
-- **Auto-delete polls older than N days:** Set `RETENTION_DAYS` (e.g. `90`) in Cloudflare Worker variables and uncomment `triggers.crons` in `wrangler.jsonc`.
-- **Rate limiting:** Add a Cloudflare WAF rate-limiting rule on `POST /api/*` (free tier).
+Keep `wrangler.jsonc` gitignored so your personal `database_id` is never committed:
 
-See [SECURITY.md](SECURITY.md) for the full threat model and self-hosting checklist.
+1. Create your D1 database once (`npx wrangler d1 create slotin-db`).
+2. Create a Cloudflare API Token (**Profile → API Tokens → Create Token → Edit Cloudflare Workers template** + add **`Account → D1 → Edit`**).
+3. In your GitHub fork (**Settings → Secrets and variables → Actions → Repository secrets**), add:
+   - `CLOUDFLARE_API_TOKEN`
+   - `CLOUDFLARE_ACCOUNT_ID`
+   - `D1_DATABASE_ID`
+4. Every push to `main` automatically runs tests, builds, applies pending D1 migrations, and deploys via `.github/workflows/deploy.yml`.
+
+---
+
+### Security & Privacy (Works Out of the Box)
+
+Slotin is hardened by default with **zero extra configuration needed**, even on a free `*.workers.dev` URL:
+
+- **Automatic DDoS & spam protection:** Cloudflare’s edge absorbs network DDoS attacks for free, the **Workers Free** plan hard-caps at 100k req/day (no surprise bills), and Slotin includes a built-in per-IP rate limiter (`10` new polls / 10 min, `40` votes/edits / min).
+- **Privacy & browser security:** Self-hosted fonts (zero third-party calls), SHA-256 hashed tokens with constant-time comparison, `#admin=`/`#edit=` hash-fragment magic links, `X-Robots-Tag: noindex, nofollow` on polls, 64 KB payload limits, and strict HTTP security headers (`CSP`, `Referrer-Policy`, `X-Frame-Options`, `HSTS`).
+
+#### Optional Extras (Only If You Want Them)
+
+- **Require a passcode to create polls:** Set `CREATE_POLL_SECRET` as a Worker Secret (`npx wrangler secret put CREATE_POLL_SECRET`). Voting on shared `/p/<id>` links remains login-free.
+- **Auto-delete old polls:** Add `RETENTION_DAYS` (e.g. `90`) in Worker Variables and uncomment `triggers.crons` in `wrangler.example.jsonc` / `wrangler.jsonc`.
+- **Custom Domain:** Attach your own domain under **Worker → Settings → Domains & Routes → Add Custom Domain** (you can then also add Cloudflare WAF rules if desired).
+
+See [SECURITY.md](SECURITY.md) for the full threat model.
 
 ---
 
